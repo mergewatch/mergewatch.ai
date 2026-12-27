@@ -269,12 +269,10 @@ export default function BillingClient({ installationId, accountLogin, setupCompl
                 This grant expired on {new Date(status.oss.expiresAt).toLocaleDateString()}. Reviews
                 now fall back to your free tier and balance. Get in touch at{" "}
                 <a
-                  href="https://mergewatch.ai/open-source"
+                  href="mailto:hello@mergewatch.ai"
                   className="text-accent-green hover:underline"
-                  target="_blank"
-                  rel="noopener noreferrer"
                 >
-                  mergewatch.ai/open-source
+                  hello@mergewatch.ai
                 </a>{" "}
                 to renew it — there&rsquo;s no charge.
               </p>

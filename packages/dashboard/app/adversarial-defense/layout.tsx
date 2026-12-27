@@ -48,7 +48,7 @@ const adversarialJsonLd = [
 /**
  * Layout for the Adversarial Defense market-test page.
  *
- * Mirrors app/open-source/layout.tsx: self-hosted builds never serve this page
+ * Self-hosted builds never serve this page
  * (it is a hosted-product waitlist), and FAQ JSON-LD is emitted from the same
  * array the page renders so the two cannot drift.
  *

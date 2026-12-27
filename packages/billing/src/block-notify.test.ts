@@ -236,7 +236,8 @@ describe('block notifications — OSS variant (#261)', () => {
 
     const { output } = octokit.checks.create.mock.calls[0][0];
     expect(output.title).toContain('open-source grant');
-    expect(output.summary).toContain('mergewatch.ai/open-source');
+    expect(output.summary).toContain('hello@mergewatch.ai');
+    expect(output.summary).not.toContain('/open-source');
     expect(output.summary).not.toContain('dashboard/billing');
     expect(output.summary).not.toContain('add credits');
   });
@@ -250,6 +251,8 @@ describe('block notifications — OSS variant (#261)', () => {
     const issue = octokit.issues.create.mock.calls[0][0];
     expect(issue.title).toContain('open-source grant');
     expect(issue.body).toContain('there is no charge');
+    expect(issue.body).toContain('mailto:hello@mergewatch.ai');
+    expect(issue.body).not.toContain('/open-source');
     expect(issue.body).not.toContain('dashboard/billing');
   });
 });

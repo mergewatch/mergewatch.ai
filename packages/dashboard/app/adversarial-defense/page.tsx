@@ -64,9 +64,8 @@ export default function AdversarialDefensePage() {
           </a>
 
           <p className="mt-5 max-w-xl text-xs leading-relaxed text-primer-muted">
-            Pull request review is live today and free for qualifying
-            open-source projects. Everything else on this page is what the
-            waitlist is for.
+            Pull request review is live today. Everything else on this page
+            is what the waitlist is for.
           </p>
         </section>
 
@@ -222,7 +221,6 @@ export default function AdversarialDefensePage() {
               <ol className="mt-5 space-y-4">
                 <Phase n="1" title="Pull request review" live>
                   Security, correctness and reliability review on every change.
-                  Free for qualifying open-source projects.
                 </Phase>
                 <Phase n="2" title="Repository understanding">
                   Persistent knowledge of the codebase, its architecture and its
@@ -273,29 +271,6 @@ export default function AdversarialDefensePage() {
               <AgentRow name="Adversarial Simulation" role="Asks what a capable external attacker would infer and try next" />
               <AgentRow name="Behavioral Testing" role="Validates selected hypotheses in authorized environments" pilot />
               <AgentRow name="Policy & Guardrail" role="Keeps every test inside the boundaries you set" pilot />
-            </div>
-          </div>
-        </section>
-
-        {/* ─── Open source ──────────────────────────────────────────────── */}
-        <section className="border-t border-border-default px-6 py-16 md:py-24">
-          <div className="mx-auto max-w-3xl">
-            <h2 className="text-center text-2xl font-bold md:text-3xl">
-              Open source is in the critical path
-            </h2>
-            <div className="mx-auto mt-6 max-w-2xl space-y-4 text-sm leading-relaxed text-primer-muted">
-              <p>
-                Core review is free for qualifying open-source projects, because
-                a great deal of the world runs on libraries maintained by people
-                with no security budget and not enough weekends.
-              </p>
-              <p>
-                It is also, candidly, how the models learn. Open-source work
-                exposes MergeWatch to a far wider range of real architectures,
-                dependency habits and failure modes than any private customer
-                base would. That breadth is what stack-aware defense needs.
-                Saying so seems better than pretending it is purely altruism.
-              </p>
             </div>
           </div>
         </section>
