@@ -2,8 +2,8 @@
  * FAQ content for /adversarial-defense.
  *
  * Kept in its own module so the page renders it and the layout can emit
- * matching FAQPage JSON-LD from one source — the same arrangement
- * `app/open-source/faqs.ts` uses. Editing an answer here updates both.
+ * matching FAQPage JSON-LD from one source. Editing an answer here
+ * updates both.
  */
 export interface AdversarialFaq {
   question: string;
@@ -34,11 +34,6 @@ export const adversarialFaqs: AdversarialFaq[] = [
   {
     question: "What actually works today, and what am I joining a waitlist for?",
     answer:
-      "PR review is live, in production, and free for qualifying open-source projects. Everything described on this page beyond that — stack modeling, attack-path generation, authorized testing — is what the waitlist is for. We would rather tell you that plainly than let a landing page imply otherwise.",
-  },
-  {
-    question: "How does this relate to the open-source program?",
-    answer:
-      "The open-source program is the live product and, honestly, part of how the models learn. Maintainers get frontier-model review on code the ecosystem depends on; we get exposure to a far wider range of real architectures than a private-only customer base would ever show us. Adversarial Defense is where that understanding is heading.",
+      "PR review is live and in production. Everything described on this page beyond that — stack modeling, attack-path generation, authorized testing — is what the waitlist is for. We would rather tell you that plainly than let a landing page imply otherwise.",
   },
 ];

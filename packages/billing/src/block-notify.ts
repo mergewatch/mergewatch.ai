@@ -21,12 +21,13 @@ type Octokit = Parameters<typeof createCheckRun>[0];
  * `oss` is used when the installation had an OSS Program grant that lapsed or
  * hit its fair-use ceiling (#261). Telling an open-source maintainer we
  * invited into a free program to "add a credit card" is the wrong message —
- * the public page promises heavy usage moves to bring-your-own-key or
- * sponsorship, so the copy points there instead.
+ * heavy usage moves to bring-your-own-key or a renewed grant, so the copy
+ * points there instead. The program is invite-only, so renewal goes to the
+ * contact address rather than a public application page.
  */
 export type BlockVariant = 'credits' | 'oss';
 
-const OSS_PROGRAM_URL = 'https://mergewatch.ai/open-source';
+const OSS_CONTACT_EMAIL = 'hello@mergewatch.ai';
 const BILLING_URL = 'https://mergewatch.ai/dashboard/billing';
 
 /**
@@ -57,7 +58,7 @@ export async function postBlockedCheckRun(
     summary: oss
       ? 'This PR was not reviewed because this project\'s MergeWatch open-source '
         + 'grant has expired or reached its fair-use limit for this month. '
-        + `Get in touch via ${OSS_PROGRAM_URL} to renew it, or switch to `
+        + `Get in touch at ${OSS_CONTACT_EMAIL} to renew it, or switch to `
         + 'bring-your-own-key or self-hosting — both are free and unlimited.'
       : 'This PR was not reviewed because this installation has no remaining credits. '
         + `Please add credits at ${BILLING_URL} to resume reviews.`,
@@ -116,7 +117,7 @@ export async function ensureBillingIssue(
         ? 'MergeWatch has paused PR reviews for this repository because its '
           + 'open-source grant has expired or reached its fair-use limit for '
           + 'this month.\n\n'
-          + `Reply here or get in touch via [mergewatch.ai/open-source](${OSS_PROGRAM_URL}) `
+          + `Reply here or get in touch at [${OSS_CONTACT_EMAIL}](mailto:${OSS_CONTACT_EMAIL}) `
           + 'and we will renew it — there is no charge.\n\n'
           + 'If this project has outgrown the program, bring-your-own-key and '
           + 'self-hosting are both free and unlimited.\n\n'

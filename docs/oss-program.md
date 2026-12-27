@@ -2,7 +2,7 @@
 
 **Status:** ✅ Shipped (#261; org scope + pre-approval #409)
 
-Approved open-source repositories have their PR reviews sponsored: no balance, no payment method, and no consumption of the standard 5-review free tier. This is the runtime behind the promise on [mergewatch.ai/open-source](https://mergewatch.ai/open-source).
+Approved open-source repositories have their PR reviews sponsored: no balance, no payment method, and no consumption of the standard 5-review free tier. Public intake closed on 2026-12-27: the `/open-source` page and application form were removed (the path now redirects to `/pricing`), and new grants are invite-only. Existing grants and pending pre-approvals are unaffected; this runtime and `scripts/grant-oss.ts` remain the whole mechanism.
 
 Self-hosting is free regardless and is unaffected by any of this — the whole mechanism sits behind `isSaas()`.
 
@@ -50,7 +50,7 @@ Being covered is necessary but not sufficient. Visibility is read from the webho
 
 Ineligibility **never blocks directly**. The gate falls through to the standard path: the installation still has its 5 free reviews and any balance. Only if *that* path blocks does a block notification go out.
 
-When the installation had a real grant that lapsed or hit its ceiling (`grant_expired`, `cap_exceeded`), the block copy points at renewal, bring-your-own-key, and self-hosting rather than at a credit card — telling a maintainer we invited into a free program to "add credits" is the wrong message, and the public page already frames heavy usage as moving to BYOK or sponsorship.
+When the installation had a real grant that lapsed or hit its ceiling (`grant_expired`, `cap_exceeded`), the block copy points at renewal, bring-your-own-key, and self-hosting rather than at a credit card — telling a maintainer we invited into a free program to "add credits" is the wrong message. Renewal goes to `hello@mergewatch.ai`, since there is no public application page.
 
 This ordering matters: a sponsored review must never increment `freeReviewsUsed`. If it did, a maintainer whose grant lapsed would become an instantly-blocked paid account, with an issue filed on their public repo, instead of landing softly on the free tier.
 
@@ -159,5 +159,5 @@ An unclaimed pre-approval goes stale after 90 days (`OSS_PREAPPROVAL_TTL_DAYS`),
 
 - **SaaS only.** The gate is behind `isSaas()`; `installation_settings` in Postgres has no billing columns at all.
 - **Webhook path only.** MCP `review_diff` is not sponsored: its `repo` input is optional and often literally `'unknown'`, so visibility cannot be verified at review time.
-- Approval stays manual, as the public page promises. There is no automated eligibility detection — including for pre-approvals, which are still an operator decision, just one that no longer has to wait for an install.
+- Approval stays manual and invite-only. There is no automated eligibility detection — including for pre-approvals, which are still an operator decision, just one that no longer has to wait for an install.
 - **A claimed pre-approval is spent.** Uninstall/reinstall does not re-grant; re-approving means running the script again.

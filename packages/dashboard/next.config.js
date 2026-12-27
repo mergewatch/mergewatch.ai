@@ -74,6 +74,13 @@ const nextConfig = {
         destination: '/dashboard/accuracy',
         permanent: true,
       },
+      // The public OSS Program page was retired; sponsorship is invite-only.
+      // Temporary, so the path can come back without fighting cached 308s.
+      {
+        source: '/open-source',
+        destination: '/pricing',
+        permanent: false,
+      },
     ];
   },
 
