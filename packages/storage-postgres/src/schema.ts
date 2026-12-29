@@ -1,4 +1,4 @@
-import { pgTable, text, integer, jsonb, boolean, timestamp, primaryKey, index, bigserial } from 'drizzle-orm/pg-core';
+import { pgTable, text, integer, bigint, jsonb, boolean, timestamp, primaryKey, index, bigserial } from 'drizzle-orm/pg-core';
 
 export const installations = pgTable('installations', {
   installationId: text('installation_id').notNull(),
@@ -43,7 +43,7 @@ export const reviews = pgTable('reviews', {
   agentKind: text('agent_kind'),
   headBranch: text('head_branch'),
   baseBranch: text('base_branch'),
-  commentId: integer('comment_id'),
+  commentId: bigint('comment_id', { mode: 'number' }),
   model: text('model'),
   durationMs: integer('duration_ms'),
   findingCount: integer('finding_count'),
