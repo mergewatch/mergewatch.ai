@@ -1,6 +1,8 @@
 import { describe, it, expect, vi } from 'vitest';
 import type { ReviewItem } from '@mergewatch/core';
 import { PostgresReviewStore } from './review-store.js';
+import { getTableConfig } from 'drizzle-orm/pg-core';
+import { reviews } from './schema.js';
 
 type Row = Record<string, any>;
 
@@ -188,5 +190,24 @@ describe('PostgresReviewStore — safety feedback (#716)', () => {
       .join('');
     const doUpdate = text.slice(text.indexOf('DO UPDATE SET'), text.indexOf('WHERE reviews.status'));
     expect(doUpdate).toContain("safety_feedback = '[]'::jsonb");
+  });
+});
+
+describe('reviews.comment_id schema', () => {
+  it('uses a 64-bit bigint column for GitHub comment IDs', () => {
+    const column = getTableConfig(reviews).columns.find((c) => c.name === 'comment_id');
+    expect(column?.columnType).toBe('PgBigInt53');
+  });
+
+  it('accepts a GitHub comment ID above the 32-bit integer limit', async () => {
+    const { db, insertValues } = makeMockDb();
+    const store = new PostgresReviewStore(db);
+    const commentId = 7171376599;
+
+    await store.upsert({ ...base, commentId });
+
+    expect(insertValues.mock.calls[0][0].commentId).toBe(commentId);
+    const [got] = await store.queryByPR('acme/widgets', '42#');
+    expect(got.commentId).toBe(commentId);
   });
 });
